@@ -1,57 +1,335 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100b1b">
 <title>ChattuBox — Meet your next AI companion</title>
+
 <style>
-:root{--bg:#0c0912;--panel:#171121;--panel2:#211832;--line:#302343;--text:#f7f1ff;--muted:#b8abc9;--purple:#a66bff;--pink:#ed70c5;--good:#72ddb4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#35204d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;background:#0d0914eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.7px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#b06aff,#ed70c5);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 7px 24px #a66bff55}.navlinks{display:flex;gap:8px}.navlinks button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px}.navlinks button.active,.navlinks button:hover,.ghost:hover{background:#ffffff10;color:white}.primary{border:0;color:white;font-weight:750;padding:11px 17px;border-radius:12px;background:linear-gradient(110deg,#9251ed,#c45bd4);box-shadow:0 8px 24px #9b57dc30}.hero{padding:68px 0 35px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}.eyebrow{color:#d6aaff;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}.grad{background:linear-gradient(90deg,#c49aff,#f08bd0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:580px}.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}.hero-art{min-height:270px;border:1px solid #ffffff16;border-radius:28px;background:linear-gradient(145deg,#25153b,#120d1b 65%);padding:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2b7ff,#a45df0 45%,#44236e 75%);box-shadow:0 0 80px #a45df088;display:grid;place-items:center;font-size:65px}.float{position:absolute;background:#211832;border:1px solid #ffffff20;padding:10px 13px;border-radius:14px;color:#eee2ff;font-size:12px}.f1{top:25px;left:20px}.f2{bottom:24px;right:18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 18px}.section-head h2{font-size:25px;margin:0;letter-spacing:-.7px}.section-head p{color:var(--muted);margin:4px 0 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#171121;color:var(--muted);padding:9px 14px;border-radius:99px}.tab.active{background:#3a2454;border-color:#9d6cdb;color:#fff}.notice{border:1px solid #5a3d76;background:#211632;border-radius:16px;padding:13px 16px;color:#ddc8f4;margin:15px 0 20px;font-size:13px}.search{width:100%;max-width:340px;background:#171121;border:1px solid var(--line);border-radius:12px;color:white;padding:11px 14px;outline:none}.search:focus{border-color:var(--purple)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:linear-gradient(160deg,#1c1429,#130f1c);border:1px solid #ffffff13;border-radius:19px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#9863cb88}.portrait{height:158px;display:grid;place-items:center;font-size:57px;position:relative;background:radial-gradient(circle at 50% 35%,var(--c1),var(--c2) 60%,#151020)}.tag{position:absolute;top:11px;left:11px;background:#0e0a15c9;border:1px solid #ffffff25;padding:4px 8px;border-radius:99px;font-size:10px;color:#e8d9ff}.cardbody{padding:14px}.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px;min-height:38px}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.smallbtn{border:1px solid #67448b;background:#2a1b3d;color:#f5eaff;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700}.muted{color:var(--muted)}.empty{display:none;padding:30px;color:var(--muted);text-align:center}.footer{border-top:1px solid #ffffff12;margin-top:55px;padding:25px 0 38px;color:#8f829e;font-size:12px}.page{display:none}.page.show{display:block}.chatbox{max-width:800px;margin:35px auto;background:#171121;border:1px solid var(--line);border-radius:20px;overflow:hidden}.chathead{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#39214f;font-size:24px}.messages{height:380px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:78%;padding:12px 15px;border-radius:16px;background:#2a2038;color:#eee5f7}.bubble.me{align-self:flex-end;background:#7545a9}.composer{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;background:#0f0b17;border:1px solid var(--line);border-radius:12px;padding:12px;color:white}.back{margin:24px 0 0}.ageoverlay{position:fixed;inset:0;background:#08050deF;z-index:20;display:none;place-items:center;padding:20px}.agebox{max-width:440px;background:#1b1327;border:1px solid #62457e;border-radius:22px;padding:26px;text-align:center}.agebox h2{margin-top:0}.agebox p{color:var(--muted)}.agebox .primary{margin:6px}.danger{background:#2a1a22;border:1px solid #71404e;color:#eacbd2}.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:210px}.navlinks{display:none}}
-@media(max-width:480px){.wrap{padding:0 15px}.grid{gap:10px}.portrait{height:125px}.cardbody{padding:11px}.hero h1{letter-spacing:-1.5px}.section-head{align-items:start;flex-direction:column}.search{max-width:none;width:100%}.messages{height:55vh}}
+:root{
+--bg:#0c0912;--panel:#171121;--panel2:#211832;
+--line:#302343;--text:#f7f1ff;--muted:#b8abc9;
+--purple:#a66bff;--pink:#ed70c5;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(ellipse at 75% -10%,#35204d 0,transparent 42%),var(--bg);
+color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#0d0914ef;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#b06aff,#ed70c5);display:grid;place-items:center;color:white;font-weight:900}
+.navlinks{display:flex;gap:8px}
+.navlinks button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px}
+.navlinks button.active,.navlinks button:hover,.ghost:hover{background:#ffffff10;color:white}
+.primary{border:0;color:white;font-weight:750;padding:11px 17px;border-radius:12px;background:linear-gradient(110deg,#9251ed,#c45bd4);box-shadow:0 8px 24px #9b57dc30}
+.hero{padding:68px 0 35px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{color:#d6aaff;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}
+.grad{background:linear-gradient(90deg,#c49aff,#f08bd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;max-width:580px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.hero-art{min-height:270px;border:1px solid #ffffff16;border-radius:28px;background:linear-gradient(145deg,#25153b,#120d1b 65%);padding:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2b7ff,#a45df0 45%,#44236e 75%);box-shadow:0 0 80px #a45df088;display:grid;place-items:center;font-size:65px}
+.float{position:absolute;background:#211832;border:1px solid #ffffff20;padding:10px 13px;border-radius:14px;color:#eee2ff;font-size:12px}
+.f1{top:25px;left:20px}.f2{bottom:24px;right:18px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 18px}
+.section-head h2{font-size:25px;margin:0}
+.section-head p{color:var(--muted);margin:4px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#171121;color:var(--muted);padding:9px 14px;border-radius:99px}
+.tab.active{background:#3a2454;border-color:#9d6cdb;color:#fff}
+.notice{border:1px solid #5a3d76;background:#211632;border-radius:16px;padding:13px 16px;color:#ddc8f4;margin:15px 0 20px;font-size:13px}
+.search{width:100%;max-width:340px;background:#171121;border:1px solid var(--line);border-radius:12px;color:white;padding:11px 14px;outline:none}
+.search:focus{border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(160deg,#1c1429,#130f1c);border:1px solid #ffffff13;border-radius:19px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#9863cb88}
+.portrait{height:158px;display:grid;place-items:center;font-size:57px;position:relative;background:radial-gradient(circle at 50% 35%,var(--c1),var(--c2) 60%,#151020)}
+.tag{position:absolute;top:11px;left:11px;background:#0e0a15c9;border:1px solid #ffffff25;padding:4px 8px;border-radius:99px;font-size:10px;color:#e8d9ff}
+.cardbody{padding:14px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:12px;min-height:38px}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.smallbtn{border:1px solid #67448b;background:#2a1b3d;color:#f5eaff;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700}
+.muted{color:var(--muted)}
+.empty{display:none;padding:30px;color:var(--muted);text-align:center}
+.footer{border-top:1px solid #ffffff12;margin-top:55px;padding:25px 0 38px;color:#8f829e;font-size:12px}
+.page{display:none}.page.show{display:block}
+.chatbox{max-width:800px;margin:35px auto;background:#171121;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.chathead{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#39214f;font-size:24px}
+.messages{height:380px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:78%;padding:12px 15px;border-radius:16px;background:#2a2038;color:#eee5f7;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.me{align-self:flex-end;background:#7545a9}
+.composer{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;background:#0f0b17;border:1px solid var(--line);border-radius:12px;padding:12px;color:white}
+.composer button:disabled{opacity:.5;cursor:not-allowed}
+.back{margin:24px 0 0}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.hero{grid-template-columns:1fr;padding-top:45px}
+.hero-art{min-height:210px}
+.navlinks{display:none}
+}
+@media(max-width:480px){
+.wrap{padding:0 15px}
+.grid{gap:10px}
+.portrait{height:125px}
+.cardbody{padding:11px}
+.hero h1{letter-spacing:-1.5px}
+.section-head{align-items:start;flex-direction:column}
+.search{max-width:none;width:100%}
+.messages{height:55vh}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><div class="brand"><div class="logo">C</div>ChattuBox</div><nav class="navlinks"><button class="active" data-page="home">Explore</button><button data-page="safe">All-ages</button><button data-page="adult">18+ section</button></nav><button class="primary" onclick="showPage('home')">Explore characters</button></div></header>
+<header>
+<div class="wrap nav">
+<div class="brand"><div class="logo">C</div>ChattuBox</div>
+<nav class="navlinks">
+<button class="active" data-page="home">Explore</button>
+<button data-page="safe">All-ages</button>
+<button onclick="openAdult()">18+ section 🔒</button>
+</nav>
+<button class="primary" onclick="showPage('home')">Explore characters</button>
+</div>
+</header>
+
 <main class="wrap">
+
 <section id="home" class="page show">
-<div class="hero"><div><div class="eyebrow">A universe of conversations</div><h1>Meet your next <span class="grad">AI companion.</span></h1><p>Discover imaginative personalities, start a conversation, and create characters that feel uniquely yours.</p><div class="hero-actions"><button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore characters →</button><button class="ghost" onclick="alert('Character creation will be added in the next build milestone.')">＋ Create a character</button></div></div><div class="hero-art"><div class="float f1">✦  Your imagination, in chat</div><div class="orb">✧</div><div class="float f2">●  Always a new story</div></div></div>
-<div class="section-head" id="catalog"><div><h2>Explore characters</h2><p>Choose a world and find someone to talk to.</p></div><input class="search" id="search" placeholder="Search characters..." oninput="filterCards()"></div>
-<div class="tabs"><button class="tab active" data-filter="all" onclick="setFilter('all',this)">All characters</button><button class="tab" data-filter="safe" onclick="setFilter('safe',this)">All-ages</button><button class="tab" data-filter="adult" onclick="openAdult()">18+ section 🔒</button></div>
+<div class="hero">
+<div>
+<div class="eyebrow">A universe of conversations</div>
+<h1>Meet your next <span class="grad">AI companion.</span></h1>
+<p>Discover imaginative personalities, start a conversation, and create characters that feel uniquely yours.</p>
+<div class="hero-actions">
+<button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore characters →</button>
+<button class="ghost" onclick="alert('Character creation will be added in a future update.')">＋ Create a character</button>
+</div>
+</div>
+<div class="hero-art">
+<div class="float f1">✦ Your imagination, in chat</div>
+<div class="orb">✧</div>
+<div class="float f2">● Always a new story</div>
+</div>
+</div>
+
+<div class="section-head" id="catalog">
+<div><h2>Explore characters</h2><p>Choose a world and find someone to talk to.</p></div>
+<input class="search" id="search" placeholder="Search characters..." oninput="filterCards()">
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="setFilter('all',this)">All characters</button>
+<button class="tab" onclick="setFilter('safe',this)">All-ages</button>
+<button class="tab" onclick="openAdult()">18+ section 🔒</button>
+</div>
+
 <div class="notice">✨ Characters are fictional AI personas. Conversations are AI-generated and may make mistakes. Never share passwords or sensitive personal information.</div>
-<div class="grid" id="cards"></div><div class="empty" id="empty">No characters found. Try another search.</div>
+<div class="grid" id="cards"></div>
+<div class="empty" id="empty">No characters found. Try another search.</div>
 </section>
-<section id="safe" class="page"><div class="section-head"><div><div class="eyebrow">Everyone welcome</div><h2>All-ages characters</h2><p>Friendly stories, creativity, learning and everyday conversation.</p></div></div><div class="grid" id="safecards"></div></section>
-<section id="adult" class="page"><div class="section-head"><div><div class="eyebrow">Separate adults-only area</div><h2>18+ fictional roleplay</h2><p>For adults only. Separate from the all-ages experience.</p></div></div><div class="notice danger">Adults only (18+). This section is a prototype and does not yet have reliable age verification. Do not launch or allow access to real users until server-side age assurance, moderation, reporting and privacy controls are implemented. Illegal content, minors and non-consensual sexual content are prohibited.</div><div class="grid" id="adultcards"></div></section>
-<section id="chat" class="page"><button class="ghost back" onclick="showPage('home')">← Back to explore</button><div class="chatbox"><div class="chathead"><div class="avatar" id="chatAvatar">✧</div><div><strong id="chatName">Character</strong><div class="muted" style="font-size:12px">AI character · Demo chat</div></div></div><div class="messages" id="messages"><div class="bubble">Hi! I'm a demo character. Send a message to try the interface. Real AI replies will be connected in the next step.</div></div><form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" placeholder="Write a message..." autocomplete="off"><button class="primary">Send</button></form></div><p class="muted" style="text-align:center;font-size:12px">Demo mode: replies are scripted. No message is sent to an AI service or stored on a server.</p></section>
+
+<section id="safe" class="page">
+<div class="section-head">
+<div><div class="eyebrow">Everyone welcome</div><h2>All-ages characters</h2><p>Friendly stories, creativity, learning and everyday conversation.</p></div>
+</div>
+<div class="grid" id="safecards"></div>
+</section>
+
+<section id="adult" class="page">
+<div class="section-head"><div><div class="eyebrow">Adults-only area</div><h2>18+ section</h2></div></div>
+<div class="notice">This section is unavailable until proper age assurance, moderation, reporting and privacy controls are implemented.</div>
+</section>
+
+<section id="chat" class="page">
+<button class="ghost back" onclick="showPage('home')">← Back to explore</button>
+<div class="chatbox">
+<div class="chathead">
+<div class="avatar" id="chatAvatar">✧</div>
+<div><strong id="chatName">Character</strong><div class="muted" style="font-size:12px">AI character · Powered by Gemini</div></div>
+</div>
+<div class="messages" id="messages"></div>
+<form class="composer" onsubmit="sendMessage(event)">
+<input id="messageInput" placeholder="Write a message..." autocomplete="off" maxlength="2000">
+<button class="primary" id="sendButton">Send</button>
+</form>
+</div>
+<p class="muted" style="text-align:center;font-size:12px">AI-generated conversations. Avoid sharing passwords, financial details or sensitive personal information.</p>
+</section>
+
 </main>
-<footer class="footer"><div class="wrap">© 2026 ChattuBox · Fictional AI characters · Privacy · Terms · Safety</div></footer>
-<div class="ageoverlay" id="ageGate"><div class="agebox"><div class="logo" style="margin:0 auto 15px">18+</div><h2>Adults-only section</h2><p>You must be at least 18 years old to enter. This confirmation is only a prototype and is not legal age verification.</p><button class="primary" onclick="confirmAdult()">I am 18 or older — continue</button><button class="ghost" onclick="closeAdult()">Go back</button></div></div>
+
+<footer class="footer">
+<div class="wrap">© 2026 ChattuBox · Fictional AI characters · Privacy · Terms · Safety</div>
+</footer>
+
 <script>
 const characters=[
 {id:1,name:"Mira",kind:"safe",emoji:"🌙",desc:"A thoughtful storyteller who loves late-night conversations.",c1:"#8c62bd",c2:"#31204d",tag:"Storyteller"},
 {id:2,name:"Arjun",kind:"safe",emoji:"🧭",desc:"Your curious travel buddy for ideas and adventures.",c1:"#598ba8",c2:"#182c48",tag:"Adventure"},
 {id:3,name:"Nova",kind:"safe",emoji:"🤖",desc:"A cheerful guide for learning, brainstorming and fun.",c1:"#6b9f9a",c2:"#1b4145",tag:"Helpful"},
-{id:4,name:"Ishaan",kind:"safe",emoji:"🎸",desc:"An easygoing music fan with plenty of recommendations.",c1:"#b87958",c2:"#4b2730",tag:"Music"},
-{id:5,name:"Rhea",kind:"adult",emoji:"💫",desc:"A confident fictional character for mature storytelling.",c1:"#a65c9e",c2:"#462047",tag:"18+ only"},
-{id:6,name:"Kai",kind:"adult",emoji:"🖤",desc:"A mysterious fictional persona for adult-themed stories.",c1:"#6676a8",c2:"#202344",tag:"18+ only"}
+{id:4,name:"Ishaan",kind:"safe",emoji:"🎸",desc:"An easygoing music fan with plenty of recommendations.",c1:"#b87958",c2:"#4b2730",tag:"Music"}
 ];
-let current=null,filter="all";
-function card(c){return `<article class="card"><div class="portrait" style="--c1:${c.c1};--c2:${c.c2}"><span class="tag">${c.tag}</span>${c.emoji}</div><div class="cardbody"><h3>${c.name}</h3><p>${c.desc}</p><div class="cardfoot"><span class="muted" style="font-size:11px">${c.kind==="adult"?"Adults only":"All-ages"}</span><button class="smallbtn" onclick="startChat(${c.id})">Chat →</button></div></div></article>`}
-function render(){document.getElementById("cards").innerHTML=characters.filter(c=>filter==="all"||c.kind===filter).map(card).join("");document.getElementById("safecards").innerHTML=characters.filter(c=>c.kind==="safe").map(card).join("");document.getElementById("adultcards").innerHTML=characters.filter(c=>c.kind==="adult").map(card).join("");filterCards()}
-function filterCards(){let q=(document.getElementById("search")?.value||"").toLowerCase();let visible=0;document.querySelectorAll("#cards .card").forEach((el)=>{let yes=el.innerText.toLowerCase().includes(q);el.style.display=yes?"":"none";if(yes)visible++});document.getElementById("empty").style.display=visible?"none":"block"}
-function setFilter(f,el){filter=f;document.querySelectorAll(".tabs .tab").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
-function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("show"));document.getElementById(id).classList.add("show");document.querySelectorAll(".navlinks button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));window.scrollTo(0,0)}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function openAdult(){document.getElementById("ageGate").style.display="grid"}
-function confirmAdult(){document.getElementById("ageGate").style.display="none";showPage("adult")}
-function closeAdult(){document.getElementById("ageGate").style.display="none"}
-function startChat(id){current=characters.find(c=>c.id===id);if(current.kind==="adult"){document.getElementById("ageGate").style.display="grid";return}openChat()}
-function openChat(){document.getElementById("chatName").textContent=current.name;document.getElementById("chatAvatar").textContent=current.emoji;document.getElementById("messages").innerHTML=`<div class="bubble">Hey! I'm ${current.name}. ${current.desc} This is a demo conversation — what would you like to talk about?</div>`;showPage("chat")}
-function sendMessage(e){e.preventDefault();let input=document.getElementById("messageInput"),v=input.value.trim();if(!v)return;let m=document.getElementById("messages");m.insertAdjacentHTML("beforeend",`<div class="bubble me"></div>`);m.lastElementChild.textContent=v;input.value="";setTimeout(()=>{let b=document.createElement("div");b.className="bubble";b.textContent="Thanks for sharing! This is a demo reply. In the next step, we'll connect ChattuBox to a real AI model so "+current.name+" can respond naturally.";m.appendChild(b);m.scrollTop=m.scrollHeight},450);m.scrollTop=m.scrollHeight}
+
+let current=null;
+let filter="all";
+let chatHistory=[];
+
+function card(c){
+return `<article class="card">
+<div class="portrait" style="--c1:${c.c1};--c2:${c.c2}">
+<span class="tag">${c.tag}</span>${c.emoji}
+</div>
+<div class="cardbody">
+<h3>${c.name}</h3>
+<p>${c.desc}</p>
+<div class="cardfoot">
+<span class="muted" style="font-size:11px">All-ages</span>
+<button class="smallbtn" onclick="startChat(${c.id})">Chat →</button>
+</div>
+</div>
+</article>`;
+}
+
+function render(){
+document.getElementById("cards").innerHTML=
+characters.filter(c=>filter==="all"||c.kind===filter).map(card).join("");
+
+document.getElementById("safecards").innerHTML=
+characters.map(card).join("");
+
+filterCards();
+}
+
+function filterCards(){
+let q=(document.getElementById("search")?.value||"").toLowerCase();
+let visible=0;
+
+document.querySelectorAll("#cards .card").forEach(el=>{
+let yes=el.innerText.toLowerCase().includes(q);
+el.style.display=yes?"":"none";
+if(yes)visible++;
+});
+
+document.getElementById("empty").style.display=visible?"none":"block";
+}
+
+function setFilter(f,el){
+filter=f;
+document.querySelectorAll(".tabs .tab").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+render();
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("show"));
+document.getElementById(id).classList.add("show");
+
+document.querySelectorAll(".navlinks button").forEach(x=>{
+x.classList.toggle("active",x.dataset.page===id);
+});
+
+window.scrollTo(0,0);
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function openAdult(){
+alert("The 18+ section is currently locked while age verification and safety controls are being developed.");
+}
+
+function startChat(id){
+current=characters.find(c=>c.id===id);
+if(!current || current.kind!=="safe")return;
+openChat();
+}
+
+function openChat(){
+chatHistory=[];
+document.getElementById("chatName").textContent=current.name;
+document.getElementById("chatAvatar").textContent=current.emoji;
+
+document.getElementById("messages").innerHTML=
+`<div class="bubble">Hey! I'm ${current.name}. ${current.desc} What would you like to talk about?</div>`;
+
+showPage("chat");
+}
+
+async function sendMessage(e){
+e.preventDefault();
+
+if(!current || current.kind!=="safe")return;
+
+const input=document.getElementById("messageInput");
+const sendButton=document.getElementById("sendButton");
+const v=input.value.trim();
+
+if(!v || v.length>2000)return;
+
+const m=document.getElementById("messages");
+
+const userBubble=document.createElement("div");
+userBubble.className="bubble me";
+userBubble.textContent=v;
+m.appendChild(userBubble);
+
+input.value="";
+input.disabled=true;
+sendButton.disabled=true;
+
+const loading=document.createElement("div");
+loading.className="bubble";
+loading.textContent=current.name+" is typing...";
+m.appendChild(loading);
+m.scrollTop=m.scrollHeight;
+
+try{
+const messages=[...chatHistory,{role:"user",text:v}].slice(-10);
+
+const response=await fetch("/.netlify/functions/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({messages:messages})
+});
+
+const data=await response.json();
+
+if(!response.ok || !data.reply){
+throw new Error(data.error||"AI request failed");
+}
+
+chatHistory.push({role:"user",text:v});
+chatHistory.push({role:"model",text:data.reply});
+chatHistory=chatHistory.slice(-10);
+
+loading.textContent=data.reply;
+
+}catch(error){
+loading.textContent="Sorry, I couldn't connect right now. Please try again.";
+console.error("ChattuBox error:",error);
+
+}finally{
+input.disabled=false;
+sendButton.disabled=false;
+input.focus();
+m.scrollTop=m.scrollHeight;
+}
+}
+
 render();
 </script>
-</body></html>
+</body>
+</html>
